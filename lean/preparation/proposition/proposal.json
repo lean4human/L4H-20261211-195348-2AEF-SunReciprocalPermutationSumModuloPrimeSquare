@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integer $p$ is prime and satisfies $p>3$. The parameter $a$ is an integer with $p\\nmid a$.",
+      "id": "prime-and-parameter",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), Nat.Prime p → 3 < p → ∀ a : ℤ, ¬ ((p : ℤ) ∣ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $S_p$ be the group of all permutations of $\\{1,\\ldots,p\\}$.",
+      "id": "permutations-and-labels",
+      "lean_fragment": "    let denominator (τ : Equiv.Perm (Fin p)) (j : Fin p) : ℤ :=\n      a * ((j.val : ℤ) + 1) + (((τ j).val : ℤ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\substack{\\tau\\in S_p\\\\ \\forall j\\in\\{1,\\ldots,p\\},\\ p\\nmid (aj+\\tau(j))}}",
+      "id": "admissible-permutations",
+      "lean_fragment": "    let admissible : Finset (Equiv.Perm (Fin p)) :=\n      Finset.univ.filter fun τ =>\n        (Finset.univ.filter fun j : Fin p => denominator τ j % (p : ℤ) = 0) = ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{j=1}^{p}\\frac{1}{aj+\\tau(j)}",
+      "id": "sum-of-reciprocal-products",
+      "lean_fragment": "    let total : ℚ :=\n      admissible.sum fun τ =>\n        Finset.prod Finset.univ fun j : Fin p =>\n          (1 : ℚ) / (denominator τ j : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{\\substack{\\tau\\in S_p\\\\ \\forall j\\in\\{1,\\ldots,p\\},\\ p\\nmid (aj+\\tau(j))}}\\ \\prod_{j=1}^{p}\\frac{1}{aj+\\tau(j)}\\equiv 0\\pmod{p^2}.\n$$\n\nEach denominator is invertible modulo $p^2$, so the congruence is read by reducing each rational factor using the inverse of its denominator modulo $p^2$.",
+      "id": "prime-square-congruence",
+      "lean_fragment": "    let total : ℚ :=\n      admissible.sum fun τ =>\n        Finset.prod Finset.univ fun j : Fin p =>\n          (1 : ℚ) / (denominator τ j : ℚ)\n    (p : ℤ) ^ 2 ∣ total.num",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1d4ebe42a2b0d9e6f52fe813a33ba91119b3514",
+  "reading": {
+    "en": {
+      "contribution": "Prove the congruence for every prime greater than three and every integer parameter coprime to that prime, or disprove the universal claim with an admissible prime and parameter.",
+      "credit": "Zhi-Wei Sun posed this as the second part of Conjecture Four dot Two in the seventh arXiv version of Arithmetic properties of some permanents, published as a preprint in June 2022.",
+      "motivation": "Sun asks whether the sum of products of reciprocals always vanishes modulo the square of the prime when every denominator in each selected permutation is coprime to that prime.",
+      "statement": "For every prime $p>3$ and every integer $a$ with $p\\nmid a$, let $S_p$ be the group of all permutations of $\\{1,\\ldots,p\\}$. Prove or disprove the congruence.\n\n$$\n\\sum_{\\substack{\\tau\\in S_p\\\\ \\forall j\\in\\{1,\\ldots,p\\},\\ p\\nmid (aj+\\tau(j))}}\\ \\prod_{j=1}^{p}\\frac{1}{aj+\\tau(j)}\\equiv 0\\pmod{p^2}.\n$$\n\nEach denominator is invertible modulo $p^2$, so the congruence is read by reducing each rational factor using the inverse of its denominator modulo $p^2$.",
+      "title": "Sun’s conjecture on a reciprocal permutation sum modulo a prime square"
+    },
+    "zh": {
+      "contribution": "对每个大于三的素数和每个与该素数互素的整数参数证明同余式，或给出满足条件的一对素数与整数参数来否证该全称命题。",
+      "credit": "孙智伟在二〇二二年六月发布的《若干积和式的算术性质》第七版预印本中，将此式列为第四节第二十五页猜想四点二的第二部分。",
+      "motivation": "孙智伟问，在每个入选排列的所有分母均与该素数互素的条件下，各排列对应的倒数乘积之和是否总与零模该素数的平方同余。",
+      "statement": "对任意素数 $p>3$ 及任意满足 $p\\nmid a$ 的整数 $a$，令 $S_p$ 为 $\\{1,\\ldots,p\\}$ 的全体排列所成的群。证明或否证下列同余式。\n\n$$\n\\sum_{\\substack{\\tau\\in S_p\\\\ \\forall j\\in\\{1,\\ldots,p\\},\\ p\\nmid (aj+\\tau(j))}}\\ \\prod_{j=1}^{p}\\frac{1}{aj+\\tau(j)}\\equiv 0\\pmod{p^2}.\n$$\n\n每个分母在模 $p^2$ 下可逆。将各倒数因子用分母在模 $p^2$ 下的逆元表示，即可解读此同余式。",
+      "title": "孙智伟关于排列倒数乘积之和模素数平方的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-195348-2AEF-SunReciprocalPermutationSumModuloPrimeSquare",
+  "review_scope": {
+    "boundary_cases": "The strict lower bound excludes primes two and three. The parameter may be negative, the label equal to the prime is included, and denominators whose prime residue is zero are excluded.",
+    "correspondence": {
+      "conclusion": "The source congruence says the rational sum reduces to zero modulo the prime square. Lean states divisibility of the reduced numerator by that prime square.",
+      "correspondence": "The eligible factors all have prime-coprime denominators. A product of all such denominators gives a prime-coprime common denominator, and reduction of the total is zero exactly when its reduced numerator is divisible by the prime square.",
+      "definitions": "The target transports the permutations of the labels one through the prime to Fin permutations by shifting both the index and the permutation value by one. Eligibility requires every denominator to have nonzero prime residue.",
+      "hypotheses": "The source universally quantifies a prime greater than three and an integer parameter whose residue modulo that prime is nonzero. Both restrictions occur in the target before the finite sum.",
+      "reviewer": "site-review-lDa-YzTywfWS7Q-YizcHT7c6PpjFABnwPkRx7E0OaWM",
+      "scope": "The source presents the second part as a separately stated universal conjecture, with its own parameter, selected permutations, and modulus. The review covers that entire assertion and attributes it to Zhi-Wei Sun.",
+      "source_statement": "Section Four, page twenty-five, Conjecture Four dot Two, part two of the seventh arXiv version states the prime-square congruence. Section One, page one defines the symmetric group used there."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses natural primality, integer modular arithmetic, permutations of finite sets and normalized rational arithmetic. The source correspondence uses the definition on page one and the invertibility of denominators modulo a prime square.",
+    "domains": "The prime is a natural number with a canonical integer cast, the parameter and denominators are integers, and the reciprocal products and their sum are rational numbers.",
+    "nonvacuity": "For each allowed parameter, multiplication by its nonzero residue is invertible. Assign each index the unique label congruent to one minus the parameter times that index to obtain a selected permutation with all denominators congruent to one.",
+    "preparer": "site-publication-d1d4ebe42a2b0d9e6f52fe813a33ba91119b3514",
+    "reviewer": "site-review-lDa-YzTywfWS7Q-YizcHT7c6PpjFABnwPkRx7E0OaWM",
+    "source_sha256": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9",
+    "target_digest": "32e2e52b7a7d7bc3d0832de375617bc3e13830bebfa26d0885c4024c23803f2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section Four, page twenty-five, Conjecture Four dot Two, part two",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this conjecture in the cited preprint.",
+    "revision": "d1d4ebe42a2b0d9e6f52fe813a33ba91119b3514",
+    "sha256": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9"
+  },
+  "source_digest": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9",
+  "sources": {
+    "README.md": {
+      "sha256": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), Nat.Prime p → 3 < p → ∀ a : ℤ, ¬ ((p : ℤ) ∣ a) →\n    let denominator (τ : Equiv.Perm (Fin p)) (j : Fin p) : ℤ :=\n      a * ((j.val : ℤ) + 1) + (((τ j).val : ℤ) + 1)\n    let admissible : Finset (Equiv.Perm (Fin p)) :=\n      Finset.univ.filter fun τ =>\n        (Finset.univ.filter fun j : Fin p => denominator τ j % (p : ℤ) = 0) = ∅\n    let total : ℚ :=\n      admissible.sum fun τ =>\n        Finset.prod Finset.univ fun j : Fin p =>\n          (1 : ℚ) / (denominator τ j : ℚ)\n    (p : ℤ) ^ 2 ∣ total.num\n",
+    "state": "preparing",
+    "target_digest": "32e2e52b7a7d7bc3d0832de375617bc3e13830bebfa26d0885c4024c23803f2c"
+  },
+  "target_id": "proposition"
+}

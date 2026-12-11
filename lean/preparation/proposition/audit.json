@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Primes two and three and integer multiples of the prime are excluded. Negative integers outside the zero residue class satisfy the same condition.",
+      "clause": "prime-and-parameter",
+      "conclusion": "The implication chain makes the prime-square conclusion an obligation for every allowed pair of prime and integer parameter.",
+      "definitions": "The positive prime from the source is a natural number in Lean. Its canonical integer cast appears in the divisibility predicate.",
+      "dependencies": "The hypothesis uses Mathlib natural primality and integer divisibility. For a positive modulus, zero residue is equivalent to divisibility.",
+      "hypotheses": "Nat.Prime imposes primality, the strict inequality excludes three and smaller values, and negated integer divisibility means the parameter has nonzero residue.",
+      "nonvacuity": "The hypotheses admit the prime five and the integer one, and the affine residue construction supplies an admissible permutation for every allowed pair.",
+      "quantifiers": "The claim ranges over every prime above three and, for each such prime, every integer parameter outside its zero residue class.",
+      "scope_and_credit": "These hypotheses are from Zhi-Wei Sun’s Conjecture Four dot Two, part two, on page twenty-five of the seventh arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero Fin value corresponds to label one and the greatest Fin value corresponds to the prime, so both source endpoints occur.",
+      "clause": "permutations-and-labels",
+      "conclusion": "The denominator expression is the integer parameter times the original index plus its permuted label, using the same one-based convention for both.",
+      "definitions": "Adding one to each Fin value bijects the Lean index set with the integers from one through the prime. Conjugating by this bijection identifies the permutation groups.",
+      "dependencies": "The representation uses the standard finite-index and permutation types from Mathlib and the ordinary embedding of natural labels into the integers.",
+      "hypotheses": "The label bijection uses the given prime size. The integer input multiplies the one-based index before the one-based permutation value is added.",
+      "nonvacuity": "The one-based labels represent each residue once, and the affine map taking a label to one minus the parameter times that label yields a bijection of residues.",
+      "quantifiers": "The permutation ranges over all bijections of the prime-size label set and the index ranges over every label in that same set.",
+      "scope_and_credit": "Sun defines the symmetric group in Section One on page one and uses the prime-size instance in his Conjecture Four dot Two, part two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single zero or any other multiple of the prime causes exclusion. A negative denominator with nonzero residue remains eligible.",
+      "clause": "admissible-permutations",
+      "conclusion": "The subscript saying that divisibility holds for no index is equivalent to this empty-set condition. Each accepted permutation is counted once.",
+      "definitions": "Lean begins with all permutations and filters them by requiring that the finite set of indices with zero remainder be empty.",
+      "dependencies": "This correspondence uses the exhaustive finite enumeration of permutations and indices, together with integer remainder and divisibility for the prime modulus.",
+      "hypotheses": "The prime is positive, so an integer denominator has remainder zero precisely when it is divisible by the prime, including when the denominator is negative or zero.",
+      "nonvacuity": "Assigning each index to the unique label congruent to one minus the parameter times that index makes every denominator congruent to one.",
+      "quantifiers": "A permutation is included precisely when for every index from one to the prime its denominator is nonzero modulo the prime.",
+      "scope_and_credit": "The selection rule is the summation subscript of the displayed congruence in Sun’s Conjecture Four dot Two, part two, on page twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative integer denominators are used with their sign in the rational factors. A zero denominator cannot belong to a permutation in the sum.",
+      "clause": "sum-of-reciprocal-products",
+      "conclusion": "The Lean rational total is the source sum of all the indicated reciprocal products. Addition and multiplication preserve denominators coprime to the prime.",
+      "definitions": "The product is computed in the rationals with numerator one in each factor and with the integer denominator embedded by the standard rational cast.",
+      "dependencies": "The finite rational product and sum use Mathlib. Reduction modulo the prime square is defined on rationals whose reduced denominators are coprime to the prime.",
+      "hypotheses": "The selection rule ensures every denominator is coprime to the prime, which ensures that each is nonzero and invertible modulo the prime squared.",
+      "nonvacuity": "The affine residue permutation gives a product with all factors defined, and the prime exceeds three so each such product has a positive number of factors.",
+      "quantifiers": "For each selected permutation the product takes every index once, and the sum then takes each selected permutation once.",
+      "scope_and_credit": "The displayed expression belongs to Sun’s part two. Part one concerns a pair of permanents of absolute-difference matrices under a different modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the rational total equals zero, its reduced numerator is zero and its reduced denominator is one. The equivalence also covers a negative total.",
+      "clause": "prime-square-congruence",
+      "conclusion": "Multiplying by the invertible reduced denominator shows that reduction of the total is zero modulo the prime square exactly when the prime square divides its reduced numerator.",
+      "definitions": "The rational total has a reduced numerator and positive reduced denominator. Each factor has denominator coprime to the prime, so the total does as well.",
+      "dependencies": "The conclusion uses Mathlib rational normalization and the elementary unit criterion for reduction modulo a prime square.",
+      "hypotheses": "The filter ensures coprimality with the prime square and justifies the inverse interpretation of each term in the frozen English and Chinese statements.",
+      "nonvacuity": "The integer modulus is positive and exceeds one. The product of the admissible denominators is a common denominator coprime to the prime, so rational reduction is defined.",
+      "quantifiers": "The terminal divisibility is inside the universal claim for every allowed prime and every allowed integer parameter.",
+      "scope_and_credit": "Sun proposed the positive congruence in part two. The frozen proposition states that universal assertion and admits a proof of it or a proof of its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9f973cdf42f9c530f5ff8c26dc2c52bf48b55acb8e9a20b9afeb11ad6b7f1d5",
+  "repository": "lean4human/L4H-20261211-195348-2AEF-SunReciprocalPermutationSumModuloPrimeSquare",
+  "reviewer_operation": "site-review-lDa-YzTywfWS7Q-YizcHT7c6PpjFABnwPkRx7E0OaWM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for both universal parameters, the shifted label set, the permutation filter, every reciprocal factor and the prime-square modulus in Sun’s complete part two. The inverse interpretation follows from the filter and prime-coprimality of a common and hence reduced denominator. The two numbered permanent congruences immediately preceding it belong to the distinct first part. Theorem One dot Two, part two is cited as motivation and supplies no hypothesis for this conjecture.",
+  "source_digest": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9",
+  "target_id": "proposition"
+}
