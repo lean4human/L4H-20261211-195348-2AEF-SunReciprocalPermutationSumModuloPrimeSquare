@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-195348-2AEF-SunReciprocalPermutationSumModuloPrimeSquare",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p>3$ and every integer $a$ with $p\\nmid a$, let $S_p$ be the group of all permutations of $\\{1,\\ldots,p\\}$. Prove or disprove the congruence.\n\n$$\n\\sum_{\\substack{\\tau\\in S_p\\\\ \\forall j\\in\\{1,\\ldots,p\\},\\ p\\nmid (aj+\\tau(j))}}\\ \\prod_{j=1}^{p}\\frac{1}{aj+\\tau(j)}\\equiv 0\\pmod{p^2}.\n$$\n\nEach denominator is invertible modulo $p^2$, so the congruence is read by reducing each rational factor using the inverse of its denominator modulo $p^2$.",
+          "title": "Sun’s conjecture on a reciprocal permutation sum modulo a prime square",
+          "value": "The conjecture asks whether the sum of reciprocal products over all admissible permutations always vanishes modulo the square of the prime."
+        },
+        "zh": {
+          "statement": "对任意素数 $p>3$ 及任意满足 $p\\nmid a$ 的整数 $a$，令 $S_p$ 为 $\\{1,\\ldots,p\\}$ 的全体排列所成的群。证明或否证下列同余式。\n\n$$\n\\sum_{\\substack{\\tau\\in S_p\\\\ \\forall j\\in\\{1,\\ldots,p\\},\\ p\\nmid (aj+\\tau(j))}}\\ \\prod_{j=1}^{p}\\frac{1}{aj+\\tau(j)}\\equiv 0\\pmod{p^2}.\n$$\n\n每个分母在模 $p^2$ 下可逆。将各倒数因子用分母在模 $p^2$ 下的逆元表示，即可解读此同余式。",
+          "title": "孙智伟关于排列倒数乘积之和模素数平方的猜想",
+          "value": "该猜想问所有符合条件的排列对应的倒数乘积之和，是否总与零模该素数的平方同余。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section Four, page twenty-five, Conjecture Four dot Two, part two",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed this conjecture in the cited preprint.",
+        "revision": "d1d4ebe42a2b0d9e6f52fe813a33ba91119b3514",
+        "sha256": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9"
+      },
+      "state": "preparing",
+      "target_digest": "32e2e52b7a7d7bc3d0832de375617bc3e13830bebfa26d0885c4024c23803f2c"
+    }
+  }
 }
