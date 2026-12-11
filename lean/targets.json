@@ -24,6 +24,30 @@
           "value": "该猜想问所有符合条件的排列对应的倒数乘积之和，是否总与零模该素数的平方同余。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict lower bound excludes primes two and three. The parameter may be negative, the label equal to the prime is included, and denominators whose prime residue is zero are excluded.",
+        "correspondence": {
+          "conclusion": "The source congruence says the rational sum reduces to zero modulo the prime square. Lean states divisibility of the reduced numerator by that prime square.",
+          "correspondence": "The eligible factors all have prime-coprime denominators. A product of all such denominators gives a prime-coprime common denominator, and reduction of the total is zero exactly when its reduced numerator is divisible by the prime square.",
+          "definitions": "The target transports the permutations of the labels one through the prime to Fin permutations by shifting both the index and the permutation value by one. Eligibility requires every denominator to have nonzero prime residue.",
+          "hypotheses": "The source universally quantifies a prime greater than three and an integer parameter whose residue modulo that prime is nonzero. Both restrictions occur in the target before the finite sum.",
+          "reviewer": "site-review-lDa-YzTywfWS7Q-YizcHT7c6PpjFABnwPkRx7E0OaWM",
+          "scope": "The source presents the second part as a separately stated universal conjecture, with its own parameter, selected permutations, and modulus. The review covers that entire assertion and attributes it to Zhi-Wei Sun.",
+          "source_statement": "Section Four, page twenty-five, Conjecture Four dot Two, part two of the seventh arXiv version states the prime-square congruence. Section One, page one defines the symmetric group used there."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses natural primality, integer modular arithmetic, permutations of finite sets and normalized rational arithmetic. The source correspondence uses the definition on page one and the invertibility of denominators modulo a prime square.",
+        "domains": "The prime is a natural number with a canonical integer cast, the parameter and denominators are integers, and the reciprocal products and their sum are rational numbers.",
+        "evidence": {
+          "audit_sha256": "6a834456315e24e5185b2c07d302a3c48eac6ffb965333b0988b21c558e15dff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9f973cdf42f9c530f5ff8c26dc2c52bf48b55acb8e9a20b9afeb11ad6b7f1d5"
+        },
+        "nonvacuity": "For each allowed parameter, multiplication by its nonzero residue is invertible. Assign each index the unique label congruent to one minus the parameter times that index to obtain a selected permutation with all denominators congruent to one.",
+        "preparer": "site-publication-d1d4ebe42a2b0d9e6f52fe813a33ba91119b3514",
+        "reviewer": "site-review-lDa-YzTywfWS7Q-YizcHT7c6PpjFABnwPkRx7E0OaWM",
+        "source_sha256": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9",
+        "target_digest": "32e2e52b7a7d7bc3d0832de375617bc3e13830bebfa26d0885c4024c23803f2c"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "d1d4ebe42a2b0d9e6f52fe813a33ba91119b3514",
         "sha256": "9dab0a606b1058244bdde8b0ad1a956cd381885841997d0f1496797c667839c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32e2e52b7a7d7bc3d0832de375617bc3e13830bebfa26d0885c4024c23803f2c"
     }
   }
